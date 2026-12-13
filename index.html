@@ -37,18 +37,77 @@ button:active{transform:scale(.98)}
 body.review .primary,body.done .primary{background:#d9922b}
 .quiet{background:rgba(255,255,255,.12);font-size:18px;padding:14px}
 .hidden{display:none}
+#cat{display:none;width:190px;height:85px;margin:4px auto 0}
+body.review .ring,body.done .ring{width:min(44vw,170px);height:min(44vw,170px)}
+body.review #round,body.done #round{margin-bottom:6px}
+body.review #questions,body.done #questions{margin-top:10px}
+body.review .q,body.done .q{padding:10px 16px;margin-bottom:8px}
+body.review .btns,body.done .btns{margin-top:12px}
+body.review #cat,body.done #cat{display:block}
 </style>
 </head>
 <body>
+<div id="jsFallback" style="display:block;max-width:420px;margin:0 0 14px;padding:12px 14px;border-radius:12px;background:#7a2e2e;color:#fff;font-size:15px;line-height:1.5;text-align:center">如果按鈕按了沒有反應，代表這個畫面沒有執行程式（例如在聊天室或檔案預覽裡開啟）。請改用 Safari 直接開啟，或開啟「15 分鐘衝刺計時器（預覽版）」頁面。</div>
+<script>(function(){var f=document.getElementById("jsFallback");if(f)f.style.display="none"})()</script>
+<noscript><style>#cat,#questions{display:block!important}</style></noscript>
 <div id="status">準備開始</div>
 <div id="round"></div>
 <div class="ring">
 <svg viewBox="0 0 220 220"><circle id="bg" cx="110" cy="110" r="100"/><circle id="fg" cx="110" cy="110" r="100"/></svg>
 <div id="time">15:00</div>
 </div>
+<svg id="cat" aria-hidden="true" focusable="false" viewBox="0 0 250 112" xmlns="http://www.w3.org/2000/svg"><g transform="translate(2 2)"><defs>
+<clipPath id="siHead"><path d="M22 50 14 2 46 26Q60 21 74 26L106 2 98 50Q111 64 107 81Q100 103 60 105Q20 103 13 81Q9 64 22 50Z"/></clipPath>
+<filter id="siSoft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+<linearGradient id="siFore" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6cfaa"/><stop offset="1" stop-color="#f6ecd9" stop-opacity="0"/></linearGradient>
+</defs>
+<g clip-path="url(#siHead)">
+<rect x="0" y="0" width="120" height="116" fill="#f6ecd9"/>
+<rect x="0" y="0" width="120" height="58" fill="url(#siFore)"/>
+<path d="M2 -2H52L44 36Q26 44 2 40Z" fill="#3B2A22"/>
+<path d="M118 -2H68L76 36Q94 44 118 40Z" fill="#3B2A22"/>
+<path d="M60 36Q92 38 94 62Q94 84 76 96Q68 103 60 104Q52 103 44 96Q26 84 26 62Q28 38 60 36Z" fill="#3B2A22" opacity="0.98" filter="url(#siSoft)"/>
+<path d="M60 36Q92 38 94 62Q94 84 76 96Q68 103 60 104Q52 103 44 96Q26 84 26 62Q28 38 60 36Z" fill="#3B2A22" opacity="0.8200000000000001" filter="url(#siSoft)"/>
+</g>
+<path d="M22 50 14 2 46 26Q60 21 74 26L106 2 98 50Q111 64 107 81Q100 103 60 105Q20 103 13 81Q9 64 22 50Z" fill="none" stroke="#2f2a2a" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M22 16 40 28 24 36Z" fill="#7a5a4c"/>
+<path d="M98 16 80 28 96 36Z" fill="#7a5a4c"/>
+<ellipse cx="44" cy="66" rx="6.2" ry="6.8" fill="#9EC3E6" stroke="#5d86ad" stroke-width="1.4"/>
+<ellipse cx="76" cy="66" rx="6.2" ry="6.8" fill="#9EC3E6" stroke="#5d86ad" stroke-width="1.4"/>
+<ellipse cx="44" cy="66.5" rx="2.8" ry="4" fill="#1d2a3a"/>
+<ellipse cx="76" cy="66.5" rx="2.8" ry="4" fill="#1d2a3a"/>
+<circle cx="46" cy="63.8" r="1.8" fill="#fff"/>
+<circle cx="78" cy="63.8" r="1.8" fill="#fff"/>
+<ellipse cx="28" cy="77" rx="7" ry="4.5" fill="#f6a7a0" opacity=".8"/>
+<ellipse cx="92" cy="77" rx="7" ry="4.5" fill="#f6a7a0" opacity=".8"/>
+<path d="M56.5 76H63.5L60 79.8Z" fill="#2b211c" stroke="#2b211c" stroke-width="1" stroke-linejoin="round"/>
+<path d="M55 81Q57.5 84 60 81Q62.5 84 65 81" fill="none" stroke="#f1e4d2" stroke-width="2.6" stroke-linecap="round"/>
+</g><g transform="translate(128 2)"><defs><clipPath id="bbHead"><path d="M14 54Q8 36 14 28Q20 22 28 26Q32 30 36 34Q47 28 60 28Q73 28 84 34Q88 30 92 26Q100 22 106 28Q112 36 106 54Q122 66 118 82Q112 106 60 108Q8 106 2 82Q-2 66 14 54Z"/></clipPath></defs>
+
+<g clip-path="url(#bbHead)">
+<rect x="0" y="0" width="120" height="116" fill="#6F767E"/>
+<ellipse cx="60" cy="84" rx="22" ry="14" fill="#7F868E"/>
+<ellipse cx="50" cy="86" rx="9" ry="6.5" fill="#8a919a" opacity=".55"/>
+<ellipse cx="70" cy="86" rx="9" ry="6.5" fill="#8a919a" opacity=".55"/>
+</g>
+<path d="M14 54Q8 36 14 28Q20 22 28 26Q32 30 36 34Q47 28 60 28Q73 28 84 34Q88 30 92 26Q100 22 106 28Q112 36 106 54Q122 66 118 82Q112 106 60 108Q8 106 2 82Q-2 66 14 54Z" fill="none" stroke="#3f454b" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M19 32Q23 28 28 33" stroke="#b98f98" stroke-width="4" stroke-linecap="round" fill="none"/>
+<path d="M101 32Q97 28 92 33" stroke="#b98f98" stroke-width="4" stroke-linecap="round" fill="none"/>
+<circle cx="42" cy="65" r="8.8" fill="#E08A1E" stroke="#9a5a0e" stroke-width="2"/>
+<circle cx="78" cy="65" r="8.8" fill="#E08A1E" stroke="#9a5a0e" stroke-width="2"/>
+<circle cx="42" cy="65" r="4.4" fill="#111"/>
+<circle cx="78" cy="65" r="4.4" fill="#111"/>
+<circle cx="45" cy="62" r="2.3" fill="#fff"/>
+<circle cx="81" cy="62" r="2.3" fill="#fff"/>
+<ellipse cx="24" cy="79" rx="8.5" ry="5" fill="#e8a0a4" opacity=".75"/>
+<ellipse cx="96" cy="79" rx="8.5" ry="5" fill="#e8a0a4" opacity=".75"/>
+<path d="M56.5 77H63.5L60 81Z" fill="#4a5057" stroke="#3f454b" stroke-width="1" stroke-linejoin="round"/>
+<path d="M55 82Q57.5 85 60 82Q62.5 85 65 82" fill="none" stroke="#2f343a" stroke-width="2.8" stroke-linecap="round"/>
+</g></svg>
 <div id="questions">
 <div class="q">1. 這 15 分鐘我真正產出了什麼？</div>
 <div class="q">2. 下一步哪裡可以砍掉或做得更快？</div>
+<div class="q">3. 接下來下一步要怎麼做？</div>
 <div class="hint">只記一句就好，不要變成第二份工作。</div>
 </div>
 <div class="btns">
@@ -63,7 +122,53 @@ const fg=$("fg");fg.style.strokeDasharray=C;
 let phase="idle",total=SPRINT,left=SPRINT,end=0,paused=false,round=0,timer=null,actx=null;
 function fmt(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
 function beep(n){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();for(let i=0;i<n;i++){const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;o.connect(g);g.connect(actx.destination);const t=actx.currentTime+i*0.35;g.gain.setValueAtTime(0.25,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.3);o.start(t);o.stop(t+0.3)}}catch(e){} if(navigator.vibrate)navigator.vibrate([300,150,300])}
-function save(){localStorage.setItem("sprint15",JSON.stringify({phase,total,left,end,paused,round}))}
+let restoring=false;
+// Optional: to use a licensed/own audio file for the review-start sound later, set this to its URL
+// (same-origin file, e.g. "./review.mp3"). Leave null to use the built-in synthesized chime.
+const REVIEW_SOUND_URL=null; // e.g. "./review.mp3"
+// const END_SOUND_URL=null;  // optional hook for the 15-minute end sound, same idea
+let reviewBuf=null;
+function unlockAudio(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==="suspended")actx.resume();const b=actx.createBuffer(1,1,22050),s=actx.createBufferSource();s.buffer=b;s.connect(actx.destination);s.start(0);if(REVIEW_SOUND_URL&&!reviewBuf){fetch(REVIEW_SOUND_URL).then(r=>r.arrayBuffer()).then(a=>actx.decodeAudioData(a)).then(b=>{reviewBuf=b}).catch(()=>{})}}catch(e){}}
+function withAudio(fn){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==="suspended"){const p=actx.resume();if(p&&p.then)p.then(()=>fn(),()=>fn());else fn()}else fn()}catch(e){}}
+// bell/xylophone-like note: fast attack, exponential decay, soft overtone
+function chimeNote(freq,t,dur,vol,type){
+ const g=actx.createGain();g.connect(actx.destination);
+ g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+0.008);g.gain.exponentialRampToValueAtTime(0.0008,t+dur);
+ const o=actx.createOscillator();o.type=type||"triangle";o.frequency.setValueAtTime(freq,t);o.connect(g);o.start(t);o.stop(t+dur+0.02);
+ const o2=actx.createOscillator(),g2=actx.createGain();o2.type="sine";o2.frequency.setValueAtTime(freq*3,t);g2.gain.setValueAtTime(0.0001,t);g2.gain.exponentialRampToValueAtTime(vol*0.18,t+0.006);g2.gain.exponentialRampToValueAtTime(0.0005,t+dur*0.45);o2.connect(g2);g2.connect(actx.destination);o2.start(t);o2.stop(t+dur);
+}
+// 15-minute end: three cute descending bell notes "ding-ding-dong" (~1.3s), replaces the old 3 beeps
+function playEndSound(){withAudio(()=>{const t=actx.currentTime+0.02;[1046.5,880,698.46].forEach((f,i)=>chimeNote(f,t+i*0.34,0.62,0.32,"triangle"))});if(navigator.vibrate)navigator.vibrate([300,150,300])}
+const END_SOUND_LEN=1.35;
+// review start: original synthesized kitten "mew~" (Web Audio only), about 0.55s, plus a shorter second "mew" (~0.35s); total ~1.1s
+function mew(t,dur,f0,f1,f2,vol){
+ const o=actx.createOscillator();o.type="sawtooth";
+ o.frequency.setValueAtTime(f0,t);
+ o.frequency.exponentialRampToValueAtTime(f1,t+dur*0.38);
+ o.frequency.exponentialRampToValueAtTime(f2,t+dur);
+ // slight vibrato
+ const lfo=actx.createOscillator(),lg=actx.createGain();lfo.frequency.setValueAtTime(6.5,t);lg.gain.setValueAtTime(0,t);lg.gain.linearRampToValueAtTime(14,t+dur*0.45);lfo.connect(lg);lg.connect(o.frequency);lfo.start(t);lfo.stop(t+dur+0.05);
+ // formant-like bandpass pair (mouth opening then closing)
+ const b1=actx.createBiquadFilter();b1.type="bandpass";b1.Q.value=4;
+ b1.frequency.setValueAtTime(900,t);b1.frequency.exponentialRampToValueAtTime(1900,t+dur*0.4);b1.frequency.exponentialRampToValueAtTime(1100,t+dur);
+ const b2=actx.createBiquadFilter();b2.type="bandpass";b2.Q.value=6;b2.frequency.setValueAtTime(2600,t);
+ const m2=actx.createGain();m2.gain.value=0.35;
+ const lp=actx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=4200;
+ const g=actx.createGain();
+ g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+0.05);g.gain.setValueAtTime(vol,t+dur*0.6);g.gain.exponentialRampToValueAtTime(0.0008,t+dur);
+ o.connect(b1);o.connect(b2);b2.connect(m2);b1.connect(lp);m2.connect(lp);lp.connect(g);g.connect(actx.destination);
+ o.start(t);o.stop(t+dur+0.05);
+}
+function synthReviewChime(delay){
+ const t=actx.currentTime+(delay||0)+0.02;
+ mew(t,0.55,600,900,700,0.55);
+ mew(t+0.72,0.36,680,880,740,0.4);
+}
+function playReviewSound(delay){if(restoring)return;withAudio(()=>{
+ if(REVIEW_SOUND_URL&&reviewBuf){const s=actx.createBufferSource();s.buffer=reviewBuf;s.connect(actx.destination);s.start(actx.currentTime+(delay||0));return}
+ synthReviewChime(delay)});if(navigator.vibrate)setTimeout(()=>navigator.vibrate(200),(delay||0)*1000)}
+function bindTap(el,fn){if(!el)return;el.onclick=fn}
+function save(){try{localStorage.setItem("sprint15",JSON.stringify({phase,total,left,end,paused,round}))}catch(e){}}
 function render(){
  document.body.className=phase==="review"?"review":phase==="done"?"done":"";
  $("time").textContent=fmt(phase==="done"?0:left);
@@ -83,24 +188,25 @@ function tick(){
  if(paused)return;
  left=Math.max(0,Math.round((end-Date.now())/1000));
  if(left<=0){
-  if(phase==="sprint"){beep(3);startPhase("review",REVIEW);return}
+  if(phase==="sprint"){playEndSound();startPhase("review",REVIEW);playReviewSound(END_SOUND_LEN+0.1);return}
   if(phase==="review"){beep(2);phase="done";stop();render();return}
  }
  render();
 }
 function run(){stop();timer=setInterval(tick,250)}
 function stop(){if(timer)clearInterval(timer);timer=null}
-$("main").onclick=()=>{
+bindTap($("main"),()=>{
+ unlockAudio();
  if(phase==="idle"||phase==="done"){round++;startPhase("sprint",SPRINT);return}
  if(phase==="review"&&!paused){round++;startPhase("sprint",SPRINT);return}
  if(paused){paused=false;end=Date.now()+left*1000;run()}else{paused=true;stop()}
  render();
-};
-$("skip").onclick=()=>startPhase("review",REVIEW);
-$("reset").onclick=()=>{stop();phase="idle";total=SPRINT;left=SPRINT;paused=false;round=0;render()};
+});
+bindTap($("skip"),()=>{unlockAudio();startPhase("review",REVIEW);playReviewSound(0)});
+bindTap($("reset"),()=>{unlockAudio();stop();phase="idle";total=SPRINT;left=SPRINT;paused=false;round=0;render()});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)tick()});
-try{const s=JSON.parse(localStorage.getItem("sprint15")||"null");if(s){({phase,total,left,end,paused,round}=s);if((phase==="sprint"||phase==="review")&&!paused){run();tick()}}}catch(e){}
-render();
+try{const s=JSON.parse(localStorage.getItem("sprint15")||"null");if(s){({phase,total,left,end,paused,round}=s);if((phase==="sprint"||phase==="review")&&!paused){restoring=true;run();tick();restoring=false}}}catch(e){}
+try{render()}catch(e){}
 </script>
 <script>
 if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js");
