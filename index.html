@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>15分鐘衝刺</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="15分鐘衝刺">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0f1b2d">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#0f1b2d;color:#fff;font-family:-apple-system,"PingFang TC","Noto Sans TC",sans-serif}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top) + 20px) 20px calc(env(safe-area-inset-bottom) + 20px);transition:background .4s}
+body.review{background:#3a2a10}
+#status{font-size:20px;opacity:.85;margin-bottom:8px;text-align:center}
+#round{font-size:15px;opacity:.6;margin-bottom:18px}
+.ring{position:relative;width:min(78vw,340px);height:min(78vw,340px)}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:10}
+#bg{stroke:rgba(255,255,255,.12)}
+#fg{stroke:#5fb3ff;stroke-linecap:round;transition:stroke-dashoffset .3s linear}
+body.review #fg{stroke:#f5c26b}
+#time{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:min(19vw,84px);font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:1px}
+#questions{display:none;margin:22px 0 4px;max-width:420px;width:100%}
+body.review #questions,body.done #questions{display:block}
+.q{background:rgba(255,255,255,.08);border-radius:14px;padding:14px 16px;margin-bottom:10px;font-size:18px;line-height:1.5}
+.hint{font-size:14px;opacity:.65;text-align:center}
+.btns{display:flex;flex-direction:column;gap:12px;width:100%;max-width:420px;margin-top:24px}
+button{font:inherit;font-size:21px;font-weight:600;border:0;border-radius:18px;padding:18px;color:#fff;cursor:pointer}
+button:active{transform:scale(.98)}
+.primary{background:#2f7ff0}
+body.review .primary,body.done .primary{background:#d9922b}
+.quiet{background:rgba(255,255,255,.12);font-size:18px;padding:14px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div id="status">準備開始</div>
+<div id="round"></div>
+<div class="ring">
+<svg viewBox="0 0 220 220"><circle id="bg" cx="110" cy="110" r="100"/><circle id="fg" cx="110" cy="110" r="100"/></svg>
+<div id="time">15:00</div>
+</div>
+<div id="questions">
+<div class="q">1. 這 15 分鐘我真正產出了什麼？</div>
+<div class="q">2. 下一步哪裡可以砍掉或做得更快？</div>
+<div class="hint">只記一句就好，不要變成第二份工作。</div>
+</div>
+<div class="btns">
+<button id="main" class="primary">開始 15 分鐘</button>
+<button id="skip" class="quiet hidden">提早進入回顧</button>
+<button id="reset" class="quiet hidden">重設</button>
+</div>
+<script>
+const SPRINT=15*60,REVIEW=30,C=2*Math.PI*100;
+const $=id=>document.getElementById(id);
+const fg=$("fg");fg.style.strokeDasharray=C;
+let phase="idle",total=SPRINT,left=SPRINT,end=0,paused=false,round=0,timer=null,actx=null;
+function fmt(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+function beep(n){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();for(let i=0;i<n;i++){const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;o.connect(g);g.connect(actx.destination);const t=actx.currentTime+i*0.35;g.gain.setValueAtTime(0.25,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.3);o.start(t);o.stop(t+0.3)}}catch(e){} if(navigator.vibrate)navigator.vibrate([300,150,300])}
+function save(){localStorage.setItem("sprint15",JSON.stringify({phase,total,left,end,paused,round}))}
+function render(){
+ document.body.className=phase==="review"?"review":phase==="done"?"done":"";
+ $("time").textContent=fmt(phase==="done"?0:left);
+ fg.style.strokeDashoffset=C*(1-(phase==="done"?0:left/total));
+ $("round").textContent=round?("第 "+round+" 輪"):"";
+ const p=paused?"（已暫停）":"";
+ $("status").textContent={idle:"準備開始",sprint:"專心衝刺中"+p,review:"30 秒回顧"+p,done:"回顧時間到"}[phase];
+ const m=$("main");
+ m.textContent={idle:"開始 15 分鐘",sprint:paused?"繼續":"暫停",review:paused?"繼續":"回顧完成，開始下一輪",done:"開始下一輪 15 分鐘"}[phase];
+ $("skip").classList.toggle("hidden",phase!=="sprint");
+ $("reset").classList.toggle("hidden",phase==="idle");
+ document.title=phase==="idle"?"15分鐘衝刺":fmt(left)+" · 15分鐘衝刺";
+ save();
+}
+function startPhase(p,secs){phase=p;total=secs;left=secs;end=Date.now()+secs*1000;paused=false;run();render()}
+function tick(){
+ if(paused)return;
+ left=Math.max(0,Math.round((end-Date.now())/1000));
+ if(left<=0){
+  if(phase==="sprint"){beep(3);startPhase("review",REVIEW);return}
+  if(phase==="review"){beep(2);phase="done";stop();render();return}
+ }
+ render();
+}
+function run(){stop();timer=setInterval(tick,250)}
+function stop(){if(timer)clearInterval(timer);timer=null}
+$("main").onclick=()=>{
+ if(phase==="idle"||phase==="done"){round++;startPhase("sprint",SPRINT);return}
+ if(phase==="review"&&!paused){round++;startPhase("sprint",SPRINT);return}
+ if(paused){paused=false;end=Date.now()+left*1000;run()}else{paused=true;stop()}
+ render();
+};
+$("skip").onclick=()=>startPhase("review",REVIEW);
+$("reset").onclick=()=>{stop();phase="idle";total=SPRINT;left=SPRINT;paused=false;round=0;render()};
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)tick()});
+try{const s=JSON.parse(localStorage.getItem("sprint15")||"null");if(s){({phase,total,left,end,paused,round}=s);if((phase==="sprint"||phase==="review")&&!paused){run();tick()}}}catch(e){}
+render();
+</script>
+<script>
+if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js");
+</script>
+</body>
+</html>
