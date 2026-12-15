@@ -1,4 +1,4 @@
-const CACHE = "sprint15-v6";
+const CACHE = "sprint15-v8";
 const ASSETS = [
   "./",
   "./index.html",
